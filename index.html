@@ -1,677 +1,385 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100d2c">
 <title>星河启新章 · 2027</title>
-
 <style>
+:root{--night:#090d24;--violet:#30245c;--gold:#ffe2a0;--pink:#ffc6df;--paper:#fff3df}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;min-height:100vh;overflow-x:hidden;
- color:white;text-align:center;
- font-family:"Microsoft YaHei",sans-serif;
- background:radial-gradient(ellipse at 50% 20%,#41336d,#17152f 55%,#080c20);
-}
-button,input{font:inherit}
-button{cursor:pointer;touch-action:manipulation}
-#sky{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:0;pointer-events:none
-}
-main{
- position:relative;z-index:2;
- max-width:520px;margin:auto;
- padding:28px 17px 60px;
-}
-.topline{font-size:11px;letter-spacing:5px;color:#d9c3ff}
-h1{
- font-size:36px;letter-spacing:5px;margin:19px 0 5px;
- color:#fff0cf;text-shadow:0 0 24px #bd8cff;
-}
-.subtitle{font-size:12px;letter-spacing:3px;color:#cbb9ef}
-.year{
- margin:22px 0;font-size:35px;font-weight:bold;
- color:#ffe1a1;text-shadow:0 0 20px #d8a35c;
-}
-.year span{font-size:18px;color:white}
-#countdown{
- margin:18px 0;color:#ffe4ae;
- font-size:14px;letter-spacing:1px;
-}
-.scene{
- position:relative;overflow:hidden;
- margin:25px auto;padding:25px 12px 20px;
- border:1px solid #bda0ec;border-radius:25px;
- background:linear-gradient(145deg,#39255cbd,#131b40e8);
- box-shadow:0 0 40px #a16bdf30,inset 0 0 30px #bca0ff13;
-}
+html,body{margin:0;min-height:100%;font-family:"Microsoft YaHei",system-ui,sans-serif;color:#fff}
+body{background:radial-gradient(ellipse at 50% 15%,#45336e 0,#171735 45%,#080b1d 100%);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{touch-action:manipulation;cursor:pointer}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;max-width:620px;margin:auto;padding:25px 17px 55px}
+.topline{font-size:11px;letter-spacing:4px;color:#d9c3ff}
+h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#fff0cf;text-shadow:0 0 24px #bd8cff}
+.subtitle{font-size:12px;letter-spacing:2px;color:#cbb9ef}
+.year{font-size:34px;font-weight:800;color:var(--gold);margin:18px 0;text-shadow:0 0 20px #d8a35c}
+.year small{font-size:17px;color:white}
+#countdown{font-size:13px;color:#ffe4ae;line-height:1.8;margin:12px 0}
+.panel{margin:22px 0;padding:21px 15px;border:1px solid #bda0ec88;border-radius:24px;background:linear-gradient(145deg,#39255cbb,#131b40e8);box-shadow:0 0 35px #a16bdf24,inset 0 0 28px #bca0ff12}
+.panel h2{font-size:19px;color:#ffe1a5;margin:3px 0 12px}
 .scene-title{color:#ffdfaa;font-size:20px;line-height:1.8}
 .scene-desc{font-size:13px;line-height:2;color:#ded0f8}
-.stage{
- position:relative;height:210px;overflow:hidden;
- margin:12px 0;
- background:radial-gradient(ellipse at 50% 85%,#49376e66,transparent 65%);
-}
-.horse{
- position:absolute;left:-115px;bottom:28px;
- font-size:65px;
- filter:drop-shadow(0 0 15px #ffcf83);
- animation:horseRun 7s ease-in-out infinite;
-}
-@keyframes horseRun{
- 0%{left:-110px;transform:translateY(0) scaleX(1)}
- 12%{transform:translateY(-17px) scaleX(1)}
- 27%{left:40%;transform:translateY(0) scaleX(1)}
- 43%{left:110%;transform:translateY(-13px) scaleX(1)}
- 44%{left:110%;opacity:0}
- 100%{left:110%;opacity:0}
-}
-.trail{
- position:absolute;left:0;bottom:65px;width:70%;
- height:3px;opacity:.65;
- background:linear-gradient(90deg,transparent,#ffda8a,transparent);
- filter:blur(3px);
- animation:trail 7s infinite;
-}
-@keyframes trail{0%,43%{opacity:.8}50%,100%{opacity:0}}
-.portal{
- position:absolute;left:50%;top:50%;
- width:105px;height:145px;
- transform:translate(-50%,-50%);
- border-radius:50%;
- border:4px solid #f7d18c;
- box-shadow:0 0 15px #ffd67d,0 0 40px #bb83ff,inset 0 0 25px #ffdf99;
- background:radial-gradient(ellipse,#f8dca044,#a67be733,transparent);
- animation:portalGlow 3s infinite alternate;
-}
-@keyframes portalGlow{
- from{box-shadow:0 0 12px #f7d18c,0 0 25px #bb83ff}
- to{box-shadow:0 0 28px #ffe3a3,0 0 65px #bd8bff}
-}
-.sheep{
- position:absolute;left:50%;top:50%;
- transform:translate(-50%,-42%);
- font-size:66px;
- opacity:0;
- animation:sheepAppear 7s infinite;
- filter:drop-shadow(0 0 16px #fff1b5);
-}
-@keyframes sheepAppear{
- 0%,45%{opacity:0;transform:translate(-50%,-15%) scale(.4)}
- 55%,75%{opacity:1;transform:translate(-50%,-48%) scale(1.05)}
- 85%,100%{opacity:0;transform:translate(-50%,-70%) scale(.7)}
-}
-.stage-stars{
- position:absolute;inset:0;pointer-events:none;
- background-image:
- radial-gradient(circle,#fff 1px,transparent 2px),
- radial-gradient(circle,#ffd98d 1px,transparent 2px);
- background-size:37px 43px,61px 53px;
- opacity:.4;animation:starMove 8s linear infinite;
-}
-@keyframes starMove{to{background-position:100px 120px,-90px 70px}}
-.section{
- margin:30px 0;padding:21px 14px;
- border:1px solid #9f88cb77;border-radius:21px;
- background:#ffffff09;
-}
-.section h2{font-size:19px;color:#ffe1a5;margin:5px 0 16px}
-#envelopeBox{perspective:900px;padding:15px 0 10px}
-#envelope{
- display:inline-block;font-size:85px;
- cursor:pointer;filter:drop-shadow(0 0 16px #ffc7a1);
- transition:transform .7s;
- animation:envelopeFloat 2.5s ease-in-out infinite;
-}
-@keyframes envelopeFloat{
- 50%{transform:translateY(-12px) rotate(4deg)}
-}
-#envelope.opening{animation:openEnvelope 1s forwards}
-@keyframes openEnvelope{
- 0%{transform:rotateY(0) scale(1)}
- 45%{transform:rotateY(180deg) scale(1.15)}
- 100%{transform:rotateY(360deg) scale(.6);opacity:.2}
-}
+.stage{position:relative;height:255px;overflow:hidden;margin:12px 0;background:radial-gradient(ellipse at 50% 90%,#71569b55,transparent 65%)}
+.stage:after{content:"";position:absolute;bottom:24px;left:5%;width:90%;height:2px;background:linear-gradient(90deg,transparent,#ffe2a0,transparent);filter:blur(2px)}
+.stage-stars{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#ffd98d 1px,transparent 2px);background-size:37px 43px,61px 53px;opacity:.55;animation:starDrift 9s linear infinite}
+@keyframes starDrift{to{background-position:100px 120px,-90px 70px}}
+.portal{position:absolute;left:50%;top:48%;width:105px;height:145px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #f7d18c;box-shadow:0 0 18px #ffd67d,0 0 50px #bb83ff,inset 0 0 25px #ffdf99;background:radial-gradient(ellipse,#f8dca066,#a67be733,transparent);animation:portalGlow 2.8s infinite alternate}
+@keyframes portalGlow{to{box-shadow:0 0 32px #ffe3a3,0 0 75px #bd8bff}}
+.character{position:absolute;width:155px;height:175px;bottom:27px;filter:drop-shadow(0 0 14px #ffcf83)}
+.horse{left:-180px;animation:horseRun 8s cubic-bezier(.3,.6,.2,1) infinite}
+@keyframes horseRun{0%{left:-180px;transform:translateY(0) scale(.8)}12%{transform:translateY(-18px) scale(.95)}34%{left:calc(50% - 75px);transform:translateY(0) scale(1)}47%{left:calc(100% + 20px);transform:translateY(-20px) scale(1.05)}48%,100%{left:calc(100% + 20px);opacity:0}}
+.sheep{left:calc(50% - 77px);opacity:0;transform:translateY(45px) scale(.55);animation:sheepArrive 8s ease-in-out infinite;filter:drop-shadow(0 0 18px #fff1b5)}
+@keyframes sheepArrive{0%,43%{opacity:0;transform:translateY(45px) scale(.55)}53%{opacity:1;transform:translateY(-5px) scale(1.08)}61%,83%{opacity:1;transform:translateY(0) scale(1)}94%,100%{opacity:0;transform:translateY(-55px) scale(.8)}}
+.trail{position:absolute;left:0;bottom:55px;width:100%;height:4px;background:linear-gradient(90deg,transparent,#ffda8a,transparent);filter:blur(4px);animation:trailGlow 8s infinite}
+@keyframes trailGlow{0%,45%{opacity:.9}55%,100%{opacity:0}}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.action{border:1px solid #f6d49a;border-radius:30px;background:linear-gradient(110deg,#ad79db,#6551b1);color:white;padding:12px 19px;margin:5px 2px;box-shadow:0 0 18px #b991ed45}
+.action:active{transform:scale(.96)}
+.secondary{background:#ffffff13;border-color:#b9a1df}
 .hint{font-size:12px;color:#d5c2f0}
-#letter{
- display:none;margin:15px 0 5px;
- padding:23px 19px;border-radius:15px;
- color:#67465d;text-align:left;line-height:2;
- white-space:pre-line;font-size:14px;
- background:linear-gradient(140deg,#fff6e6,#f5d9e9);
- box-shadow:0 0 30px #e5b5ff55;
- transform-origin:top center;
-}
-#letter.show{
- display:block;
- animation:letterOpen 1.2s cubic-bezier(.2,.8,.3,1) both;
-}
-@keyframes letterOpen{
- 0%{opacity:0;transform:rotateX(-85deg) translateY(-25px)}
- 65%{opacity:1;transform:rotateX(8deg) translateY(3px)}
- 100%{opacity:1;transform:rotateX(0) translateY(0)}
-}
-#letter h3{text-align:center;color:#aa5799;font-size:22px}
-button.action{
- border:1px solid #f6d49a;border-radius:30px;
- background:linear-gradient(110deg,#ad79db,#6551b1);
- color:white;padding:12px 20px;margin:6px 3px;
- box-shadow:0 0 18px #b991ed45;
- transition:transform .2s,filter .2s;
-}
-button.action:active{transform:scale(.94)}
-button.secondary{background:#ffffff13;border-color:#b9a1df}
-#editor{
- display:none;margin:26px 0;padding:18px;
- border:1px dashed #c5a1ee;border-radius:17px;
- background:#ffffff0b;
-}
-#editor input{
- display:block;width:100%;padding:12px;
- margin:12px 0;border-radius:10px;
- border:1px solid #bba0df;background:#211b40;
- color:white;font-size:16px;outline:none;
-}
-#shareResult{
- margin-top:10px;color:#ffe2ac;
- font-size:12px;word-break:break-all;line-height:1.8;
-}
-#collection{
- display:flex;justify-content:center;gap:13px;
- flex-wrap:wrap;margin:16px 0;
-}
-.collect-star{
- border:1px solid #ffdfa0;border-radius:50%;
- width:45px;height:45px;
- background:#ffffff12;color:#ffe5a6;
- font-size:22px;
- box-shadow:0 0 14px #f3c77b55;
- animation:collectFloat 2s ease-in-out infinite alternate;
-}
+.envelope-wrap{padding:14px 0 8px}
+#envelope{display:inline-block;font-size:86px;filter:drop-shadow(0 0 18px #ffc7a1);animation:float 2.4s ease-in-out infinite;user-select:none}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+#letterPage{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px 15px;background:radial-gradient(ellipse at 50% 20%,#57427e 0,#17152f 58%,#080b1d 100%);opacity:0}
+#letterPage.active{display:flex;animation:pageFade .55s ease forwards}
+@keyframes pageFade{to{opacity:1}}
+.letter-shell{width:min(100%,520px);max-height:90dvh;overflow:auto;position:relative;padding:16px;border:1px solid #e6c68d88;border-radius:25px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 0 55px #c58aff44}
+.letter-top{font-size:12px;letter-spacing:4px;color:#ffe4ae;margin:4px 0 14px}
+.paper{color:#67465d;text-align:left;line-height:2;white-space:pre-wrap;padding:24px 20px 25px;border-radius:14px;background:linear-gradient(140deg,#fff8e9,#f5d9e9);box-shadow:0 10px 35px #0004;transform-origin:top center;animation:paperOpen 1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes paperOpen{0%{opacity:0;transform:perspective(800px) rotateX(-82deg) translateY(-25px)}65%{opacity:1;transform:perspective(800px) rotateX(7deg) translateY(3px)}100%{opacity:1;transform:perspective(800px) rotateX(0) translateY(0)}}
+.paper h3{text-align:center;color:#a65392;font-size:23px;margin:0 0 12px}
+.paper .recipient{text-align:center;color:#9c648e;font-weight:700}
+.paper .signature{text-align:right;margin-top:18px;color:#9c648e}
+.close-letter{margin-top:14px}
+#collection{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.collect-star{width:45px;height:45px;border:1px solid #ffdfa0;border-radius:50%;background:#ffffff12;color:#ffe5a6;font-size:21px;box-shadow:0 0 14px #f3c77b55;animation:collectFloat 2s ease-in-out infinite alternate}
 .collect-star:nth-child(2n){animation-delay:.5s}
-.collect-star.got{
- background:#ffd88b;color:#8d5d35;
- transform:scale(.8);opacity:.5;
-}
+.collect-star.got{background:#ffd88b;color:#8d5d35;opacity:.6}
 @keyframes collectFloat{to{transform:translateY(-7px)}}
 #collectCount{font-size:13px;color:#f6d99e}
-#hiddenBlessing{
- display:none;color:#ffe4a5;
- font-size:15px;line-height:2;margin:15px 0;
- animation:letterOpen 1s;
-}
-.footer{margin-top:35px;color:#a99bc9;font-size:11px;line-height:2.3}
-#toast{
- position:fixed;z-index:10;top:15%;left:50%;
- transform:translateX(-50%);
- padding:12px 18px;border-radius:30px;
- background:#4a356d;color:white;
- box-shadow:0 0 25px #b58aff66;
- opacity:0;pointer-events:none;
- transition:opacity .3s;
- font-size:13px;white-space:nowrap;
-}
+#hiddenBlessing{display:none;color:#ffe4a5;font-size:14px;line-height:2;margin:15px 0}
+#editor{display:none;text-align:left}
+#editor label{display:block;color:#ffe1a5;font-size:13px;margin:12px 0 6px}
+#editor input,#editor textarea{display:block;width:100%;padding:12px;border-radius:11px;border:1px solid #bba0df;background:#211b40;color:white;font-size:16px;outline:none}
+#editor textarea{min-height:105px;resize:vertical;line-height:1.7}
+.editor-note{font-size:12px;color:#d1c0eb;line-height:1.8}
+#shareResult{font-size:12px;line-height:1.8;word-break:break-all;color:#ffe2ac;margin-top:12px}
+#shareList{margin-top:12px}
+.share-item{border:1px solid #bba0df66;border-radius:12px;padding:10px;margin:9px 0;font-size:12px;line-height:1.8;word-break:break-all}
+.footer{margin-top:30px;color:#a99bc9;font-size:11px;line-height:2.3}
+#toast{position:fixed;z-index:40;top:12%;left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:30px;background:#4a356d;color:white;box-shadow:0 0 25px #b58aff66;opacity:0;pointer-events:none;transition:opacity .25s;font-size:13px;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
-#celebration{
- display:none;position:fixed;inset:0;z-index:8;
- pointer-events:none;align-items:center;justify-content:center;
- flex-direction:column;
- background:#0a082044;
-}
-#celebration.show{display:flex;animation:fadeIn 1s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.big2027{
- font-size:clamp(65px,19vw,110px);
- font-weight:900;color:#ffe3a0;
- text-shadow:0 0 20px #ffca73,0 0 60px #c68aff;
- animation:zoomYear 2s ease-out both;
-}
-@keyframes zoomYear{
- 0%{transform:scale(.1) rotate(-15deg);opacity:0}
- 70%{transform:scale(1.15);opacity:1}
- 100%{transform:scale(1);opacity:1}
-}
-.celebration-text{font-size:20px;color:#fff1cf;letter-spacing:4px}
-@media(max-width:380px){
- h1{font-size:30px}.year{font-size:30px}
- .scene{padding:19px 10px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;
- animation-iteration-count:1!important;scroll-behavior:auto!important}
-}
+#celebration{display:none;position:fixed;inset:0;z-index:15;pointer-events:none;align-items:center;justify-content:center;flex-direction:column;background:#0a082055}
+#celebration.show{display:flex;animation:pageFade .5s}
+.big2027{font-size:clamp(65px,19vw,110px);font-weight:900;color:#ffe3a0;text-shadow:0 0 20px #ffca73,0 0 60px #c68aff;animation:zoomYear 1.8s ease-out both}
+@keyframes zoomYear{0%{transform:scale(.1) rotate(-15deg);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.celebration-text{font-size:19px;color:#fff1cf;letter-spacing:3px;text-align:center}
+@media(max-width:390px){#app{padding-left:13px;padding-right:13px}.panel{padding:18px 11px}.stage{height:225px}.character{width:140px;height:160px}.horse{left:-160px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
 <canvas id="sky"></canvas>
 <div id="toast"></div>
+<div id="celebration"><div class="big2027">2027</div><div class="celebration-text">新年快乐 · 万事胜意</div></div>
 
-<div id="celebration">
- <div class="big2027">2027</div>
- <div class="celebration-text">新年快乐 · 万事胜意</div>
-</div>
+<main id="app">
+  <div class="topline">✦ A NEW JOURNEY BEGINS ✦</div>
+  <h1>星河启新章</h1>
+  <div class="subtitle">跨越时光 · 奔赴下一场浪漫</div>
+  <div class="year">2026 <small>✧ → ✧</small> 2027</div>
+  <div id="countdown">正在计算新年的时间……</div>
 
-<main>
- <div class="topline">✦ A NEW JOURNEY BEGINS ✦</div>
- <h1>星河启新章</h1>
- <div class="subtitle">跨越时光 · 奔赴下一场浪漫</div>
+  <section class="panel">
+    <div class="scene-title">马踏星河辞旧岁<br>羊衔福瑞迎新春</div>
+    <div class="stage">
+      <div class="stage-stars"></div><div class="portal"></div><div class="trail"></div>
+      <!-- Inline SVG chibi horse: no external image dependency -->
+      <svg class="character horse" viewBox="0 0 180 190" role="img" aria-label="奔跑的金色骏马">
+        <defs><linearGradient id="horseGold" x2="0" y2="1"><stop stop-color="#fff0b5"/><stop offset=".55" stop-color="#d99543"/><stop offset="1" stop-color="#8f4e43"/></linearGradient></defs>
+        <path d="M42 91 Q20 76 18 52 Q37 69 55 70 Q70 48 94 54 Q116 54 129 78 Q145 82 151 104 Q138 123 111 119 L94 145 L82 143 L91 116 Q69 126 57 111 L43 151 L30 151 L36 109 Q21 119 10 108 Q23 105 42 91Z" fill="url(#horseGold)" stroke="#fff0c5" stroke-width="3"/>
+        <path d="M62 61 Q42 42 54 23 Q61 49 76 50 Q82 28 101 18 Q91 47 111 57" fill="#8b4e9d" stroke="#e8b8ff" stroke-width="3"/>
+        <path d="M125 79 Q148 68 154 88 Q145 103 128 99" fill="#f4c477" stroke="#fff0c5" stroke-width="3"/>
+        <circle cx="127" cy="83" r="3.5" fill="#34234d"/><path d="M140 102 Q151 111 160 105" fill="none" stroke="#8d4c45" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M56 109 Q70 134 62 162 M95 119 Q111 140 104 165 M35 145 Q25 164 16 165 M111 137 Q128 153 139 151" fill="none" stroke="#f7d58e" stroke-width="9" stroke-linecap="round"/>
+        <path d="M19 166 L34 166 M98 166 L113 166 M133 153 L145 153" stroke="#fff0c5" stroke-width="4" stroke-linecap="round"/>
+        <path d="M48 81 Q65 69 80 81" fill="none" stroke="#fff4d4" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70 30 Q82 5 105 13" fill="none" stroke="#ffcf75" stroke-width="5" stroke-linecap="round"/>
+        <path d="M15 86 Q0 72 8 57" fill="none" stroke="#ffdf9b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <!-- Inline SVG chibi sheep: appears from the glowing portal -->
+      <svg class="character sheep" viewBox="0 0 180 190" role="img" aria-label="从金色传送门出现的羊年角色">
+        <defs><radialGradient id="wool"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8dcff"/></radialGradient></defs>
+        <g fill="url(#wool)" stroke="#fff7d9" stroke-width="3">
+          <circle cx="57" cy="76" r="25"/><circle cx="82" cy="56" r="27"/><circle cx="110" cy="61" r="27"/><circle cx="132" cy="83" r="24"/><circle cx="119" cy="108" r="26"/><circle cx="78" cy="111" r="28"/><circle cx="48" cy="103" r="22"/>
+        </g>
+        <path d="M48 76 Q22 61 24 88 Q27 104 48 99 M130 76 Q157 61 157 88 Q154 104 132 99" fill="#e9b8a8" stroke="#fff0d0" stroke-width="3"/>
+        <ellipse cx="91" cy="91" rx="39" ry="43" fill="#fff0df" stroke="#e5c9bd" stroke-width="2"/>
+        <path d="M72 43 Q66 21 83 20 Q98 22 91 47" fill="#ffd67f" stroke="#fff0c5" stroke-width="3"/>
+        <circle cx="78" cy="88" r="4" fill="#49375b"/><circle cx="105" cy="88" r="4" fill="#49375b"/>
+        <path d="M86 101 Q92 108 99 101" fill="none" stroke="#b76c83" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="65" cy="101" rx="8" ry="5" fill="#f3a6b8" opacity=".7"/><ellipse cx="116" cy="101" rx="8" ry="5" fill="#f3a6b8" opacity=".7"/>
+        <path d="M69 128 Q58 148 62 165 M111 128 Q122 148 118 165" stroke="#fff0df" stroke-width="13" stroke-linecap="round"/>
+        <path d="M52 166 Q62 173 72 166 M108 166 Q118 173 128 166" fill="none" stroke="#f4c76f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M87 132 Q92 144 102 132" fill="none" stroke="#d89d52" stroke-width="4"/>
+        <path d="M142 45 l5 -11 l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5Z" fill="#ffe6a0" stroke="none"/>
+      </svg>
+    </div>
+    <div class="scene-desc">一匹骏马，奔赴星河彼岸。<br>一道金门，迎来崭新岁月。<br>愿所有美好，在新年如约而至。</div>
+  </section>
 
- <div class="year">2026 <span>✧ → ✧</span> 2027</div>
- <div id="countdown">正在计算新年的时间……</div>
+  <section class="panel">
+    <h2>✧ 时光的来信 ✧</h2>
+    <div class="envelope-wrap">
+      <div id="envelope" role="button" tabindex="0" aria-label="打开新年信件">💌</div>
+      <div class="hint">点击信封 · 开启专属于你的新年惊喜</div>
+    </div>
+    <button class="action" id="openLetterBtn">开启新年祝福</button>
+  </section>
 
- <div class="scene">
-  <div class="scene-title">马踏星河辞旧岁<br>羊衔福瑞迎新春</div>
+  <section class="panel">
+    <h2>✧ 收集星河祝福 ✧</h2>
+    <div class="scene-desc">点击下方散落的星星，收集五份新年祝愿。<br>集齐后将解锁隐藏的新年彩蛋！</div>
+    <div id="collection">
+      <button class="collect-star" aria-label="收集星星1">✦</button><button class="collect-star" aria-label="收集星星2">✧</button><button class="collect-star" aria-label="收集星星3">★</button><button class="collect-star" aria-label="收集星星4">✦</button><button class="collect-star" aria-label="收集星星5">✧</button>
+    </div>
+    <div id="collectCount">已收集 0 / 5 颗星星</div>
+    <div id="hiddenBlessing">🌟 星河已为你点亮！<br>愿你有勇气奔赴远方，有温柔拥抱生活，<br>有惊喜不期而遇，有幸福常伴左右。<br>2027，愿你永远闪闪发光！</div>
+  </section>
 
-  <div class="stage">
-   <div class="stage-stars"></div>
-   <div class="portal"></div>
-   <div class="sheep">🐑</div>
-   <div class="trail"></div>
-   <div class="horse">🐎</div>
-  </div>
+  <section class="panel" id="editor">
+    <h2>✦ 专属祝福制作台 ✦</h2>
+    <p class="editor-note">制作人入口：为重要的人自定义祝福；留空则自动抽取一份专属祝福。接收者页面不会显示编辑工具。</p>
+    <label for="nameInput">收信人姓名</label>
+    <input id="nameInput" maxlength="30" placeholder="例如：小明">
+    <label for="messageInput">专属祝福（选填，留空自动随机）</label>
+    <textarea id="messageInput" maxlength="600" placeholder="写下只想对TA说的话……"></textarea>
+    <div class="actions">
+      <button class="action" id="generateBtn">生成专属分享链接</button>
+      <button class="action secondary" id="randomBtn">预览随机祝福</button>
+    </div>
+    <div id="shareResult"></div>
+    <div id="shareList"></div>
+  </section>
 
-  <div class="scene-desc">
-   一匹骏马，奔赴星河彼岸。<br>
-   一道金门，迎来崭新岁月。<br>
-   愿所有美好，在新年如约而至。
-  </div>
- </div>
-
- <div class="section">
-  <h2>✧ 时光的来信 ✧</h2>
-  <div id="envelopeBox">
-   <div id="envelope" onclick="openLetter()">💌</div>
-   <div class="hint">点击信封 · 开启专属于你的新年惊喜</div>
-  </div>
-  <div id="letter">
-   <h3>✨ 新年快乐 ✨</h3>
-   <div id="letterText"></div>
-   <div style="text-align:right;margin-top:15px">
-    —— 来自星河的新年祝福
-   </div>
-  </div>
-  <button class="action" onclick="openLetter()">开启新年祝福</button>
- </div>
-
- <div class="section">
-  <h2>✧ 收集星河祝福 ✧</h2>
-  <div style="font-size:12px;color:#d8c9ef;line-height:2">
-   点击下方散落的星星，收集五份新年祝愿。<br>
-   集齐后将解锁一份隐藏的新年彩蛋！
-  </div>
-  <div id="collection">
-   <button class="collect-star" onclick="collect(0)">✦</button>
-   <button class="collect-star" onclick="collect(1)">✧</button>
-   <button class="collect-star" onclick="collect(2)">★</button>
-   <button class="collect-star" onclick="collect(3)">✦</button>
-   <button class="collect-star" onclick="collect(4)">✧</button>
-  </div>
-  <div id="collectCount">已收集 0 / 5 颗星星</div>
-  <div id="hiddenBlessing">
-   🌟 星河已为你点亮！<br>
-   愿你新的一年：<br>
-   有勇气奔赴远方，有温柔拥抱生活，<br>
-   有惊喜不期而遇，有幸福常伴左右。<br>
-   2027，愿你永远闪闪发光！
-  </div>
- </div>
-
- <div id="editor">
-  <div style="font-size:18px;color:#ffe1a5">✦ 专属祝福制作台 ✦</div>
-  <p style="font-size:12px;color:#d1c0eb">仅制作人可以在编辑入口设置姓名</p>
-  <input id="nameInput" maxlength="20" placeholder="请输入祝福对象的名字">
-  <button class="action" onclick="saveName()">保存姓名</button>
-  <button class="action" onclick="makeLink()">生成专属分享链接</button>
-  <div id="shareResult"></div>
-  <button class="action secondary" onclick="copyLink()">复制分享链接</button>
- </div>
-
- <div class="section">
-  <h2>✧ 星河互动 ✧</h2>
-  <div style="font-size:12px;color:#d8c9ef;line-height:2">
-   触摸屏幕，让指尖绽放星光。<br>
-   点击按钮，让新年的烟火照亮夜空。
-  </div>
-  <button class="action" onclick="bigFirework()">🎆 点燃新年烟花</button>
-  <button class="action" id="musicBtn" onclick="musicToggle()">🎵 开启背景音乐</button>
- </div>
-
- <div class="footer">
-  2026 · GOODBYE<br>
-  2027 · HELLO<br>
-  愿新的一年，所行皆坦途，所遇皆温柔。<br>
-  ✦ THE BEST IS YET TO COME ✦
- </div>
+  <section class="panel">
+    <h2>✧ 星河互动 ✧</h2>
+    <div class="scene-desc">触摸屏幕，让指尖绽放星光。<br>点击按钮，让新年的烟火照亮夜空。</div>
+    <div class="actions">
+      <button class="action" id="fireworkBtn">🎆 点燃新年烟花</button>
+      <button class="action" id="musicBtn">🎵 开启背景音乐</button>
+    </div>
+  </section>
+  <div class="footer">2026 · GOODBYE<br>2027 · HELLO<br>愿新的一年，所行皆坦途，所遇皆温柔。<br>✦ THE BEST IS YET TO COME ✦</div>
 </main>
 
+<!-- A true full-screen page, not an expanding block in the original document -->
+<section id="letterPage" aria-hidden="true">
+  <div class="letter-shell">
+    <div class="letter-top">✦ A LETTER FROM THE GALAXY ✦</div>
+    <article class="paper">
+      <h3>✨ 新年快乐 ✨</h3>
+      <div class="recipient" id="letterRecipient"></div>
+      <div id="letterContent"></div>
+      <div class="signature">—— 来自星河的新年祝福</div>
+    </article>
+    <div class="actions close-letter">
+      <button class="action" id="closeLetterBtn">返回星河</button>
+      <button class="action secondary" id="copyBlessingBtn">复制这份祝福</button>
+    </div>
+  </div>
+</section>
+
 <script>
-// =============================
-// 1. 姓名与分享
-// =============================
-const params=new URLSearchParams(location.search);
-const editMode=params.get("edit")==="1";
-let person=params.get("to")||"亲爱的朋友";
-let shareURL="";
-
-if(editMode){
- document.getElementById("editor").style.display="block";
- document.getElementById("nameInput").value=
- localStorage.getItem("newYearName")||"";
-}
-
-function toast(msg){
- const el=document.getElementById("toast");
- el.textContent=msg;
- el.classList.add("show");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
-}
-function saveName(){
- const n=document.getElementById("nameInput").value.trim();
- if(!n)return toast("请先填写祝福对象的名字哦！");
- person=n;
- localStorage.setItem("newYearName",n);
- toast("专属姓名保存成功！");
-}
-function makeLink(){
- const n=document.getElementById("nameInput").value.trim();
- if(!n)return toast("请先填写名字！");
- person=n;
- localStorage.setItem("newYearName",n);
- const base=location.href.split("?")[0].split("#")[0];
- shareURL=base+"?to="+encodeURIComponent(n);
- document.getElementById("shareResult").textContent=
- "你的专属祝福链接：\n"+shareURL;
-}
-async function copyLink(){
- if(!shareURL)return toast("请先生成专属链接！");
- try{
-  await navigator.clipboard.writeText(shareURL);
-  toast("分享链接已复制！");
- }catch(e){
-  prompt("请手动复制链接：",shareURL);
- }
-}
-
-// =============================
-// 2. 专属新年祝福信
-// =============================
-let letterOpened=false;
-function openLetter(){
- const letter=document.getElementById("letter");
- const envelope=document.getElementById("envelope");
- if(!letterOpened){
-  letterOpened=true;
-  envelope.classList.add("opening");
-  setTimeout(()=>{
-   letter.classList.add("show");
-   letter.style.display="block";
-   document.getElementById("letterText").textContent=
-`${person}：
-
-新年快乐！🎉
-
-当2026年的最后一颗星辰落下，
-我们也即将迎来崭新的2027年。
-
-愿你在新的一年里，
-像骏马一样自由奔赴理想，
-像星光一样始终闪闪发亮。
-
-愿烦恼随旧岁离去，
-愿惊喜与好运在新的一年接踵而至。
-
-愿你有勇气追逐热爱，
-有底气面对未来，
-有温柔拥抱生活。
-
-新的一年：
-所求皆如愿，所行皆坦途，
-所遇皆美好，所念皆有回响！
-
-2027，愿你万事胜意！💜`;
-   letter.scrollIntoView({behavior:"smooth",block:"center"});
-   bigFirework();
-  },500);
- }else{
-  letter.style.display="block";
-  letter.scrollIntoView({behavior:"smooth",block:"center"});
- }
-}
-
-// =============================
-// 3. 收集五颗星星
-// =============================
-const collected=new Set();
-const blessings=[
- "愿你每天都有好心情！",
- "愿你的努力都有回响！",
- "愿好运一直陪伴你！",
- "愿你遇见温柔与浪漫！",
- "愿所有期待都能实现！"
+"use strict";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const EDIT_MODE = params.get("edit") === "1";
+const RANDOM_BLESSINGS = [
+"愿你在新的一年里，心中有梦，眼里有光。喜欢的事情都能坚持，期待的事情都能实现。",
+"愿新的一年，烦恼清零，好运加满。每一次努力都有回响，每一份热爱都有收获。",
+"愿你像星星一样自由闪耀，像春风一样温柔自在。所行皆坦途，所遇皆美好。",
+"愿你新的一年有勇气奔赴远方，也有底气拥抱平凡。三餐四季皆温暖，岁岁年年皆欢喜。",
+"愿好运乘着星光来到你身边，愿惊喜不期而遇，愿所有认真生活的日子都闪闪发亮。",
+"愿你在2027年收获新的风景、新的成长和新的快乐。一路有光，前路有盼，万事胜意。"
 ];
-function collect(i){
- if(collected.has(i))return toast("这颗星星已经收集过啦！");
- collected.add(i);
- const btn=document.querySelectorAll(".collect-star")[i];
- btn.classList.add("got");
- btn.textContent="✓";
- document.getElementById("collectCount").textContent=
- `已收集 ${collected.size} / 5 颗星星`;
- toast("✨ "+blessings[i]);
- sparkleAt(innerWidth/2,innerHeight/2);
- if(collected.size===5){
-  document.getElementById("hiddenBlessing").style.display="block";
+const STAR_BLESSINGS = ["愿你每天都有好心情！","愿你的努力都有回响！","愿好运一直陪伴你！","愿你遇见温柔与浪漫！","愿所有期待都能实现！"];
+let gift = {name:"亲爱的朋友", message:RANDOM_BLESSINGS[0]};
+let currentShareUrl = "";
+let currentLetterText = "";
+
+function toast(message){
+  const el=$("toast"); el.textContent=message; el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function decodeGift(){
+  const raw=params.get("gift");
+  if(!raw) return;
+  try{
+    const normalized=raw.replace(/-/g,"+").replace(/_/g,"/");
+    const json=decodeURIComponent(Array.from(atob(normalized),c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join(""));
+    const data=JSON.parse(json);
+    if(data && typeof data.name==="string" && typeof data.message==="string"){
+      gift={name:data.name.slice(0,30)||"亲爱的朋友",message:data.message.slice(0,600)||RANDOM_BLESSINGS[0]};
+    }
+  }catch(e){toast("专属祝福链接读取失败，已显示默认祝福。");}
+}
+function encodeGift(data){
+  const bytes=new TextEncoder().encode(JSON.stringify(data));
+  let binary=""; bytes.forEach(b=>binary+=String.fromCharCode(b));
+  return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function makeGiftLink(name,message){
+  const base=location.href.split("?")[0].split("#")[0];
+  return base+"?gift="+encodeGift({name,message});
+}
+function openEditor(){
+  if(!EDIT_MODE) return;
+  $("editor").style.display="block";
+  $("nameInput").value=localStorage.getItem("newYearName")||"";
+  $("editor").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function generateLink(){
+  const name=$("nameInput").value.trim();
+  if(!name){toast("先填写收信人的名字哦！");$("nameInput").focus();return;}
+  let message=$("messageInput").value.trim();
+  if(!message) message=RANDOM_BLESSINGS[Math.floor(Math.random()*RANDOM_BLESSINGS.length)];
+  const url=makeGiftLink(name,message);
+  currentShareUrl=url;
+  $("shareResult").textContent="已生成「"+name+"」的专属祝福链接：\n"+url+"\n\n祝福内容："+message;
+  const item=document.createElement("div");item.className="share-item";
+  const title=document.createElement("strong");title.textContent="✦ "+name+" · 专属链接";
+  const detail=document.createElement("div");detail.textContent=message;
+  const link=document.createElement("div");link.textContent=url;
+  const copy=document.createElement("button");copy.className="action";copy.textContent="复制此链接";
+  copy.addEventListener("click",()=>copyText(url));
+  item.append(title,detail,link,copy);$("shareList").prepend(item);
+  localStorage.setItem("newYearName",name);
+  toast("已生成专属祝福！每个人都可以单独生成。");
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);toast("已复制到剪贴板！");}
+  catch(e){window.prompt("请手动复制：",text);}
+}
+function previewRandom(){
+  const name=$("nameInput").value.trim()||"亲爱的朋友";
+  const message=RANDOM_BLESSINGS[Math.floor(Math.random()*RANDOM_BLESSINGS.length)];
+  $("messageInput").value=message;
+  toast(name+"的随机祝福已填入，可继续修改。");
+}
+function openLetter(){
+  currentLetterText=gift.name+"：\n\n新年快乐！🎉\n\n当2026年的最后一颗星辰落下，我们也迎来了崭新的2027年。\n\n"+gift.message+"\n\n愿烦恼随旧岁离去，愿惊喜与好运在新的一年接踵而至。\n\n2027，愿你万事胜意！💜";
+  $("letterRecipient").textContent="致："+gift.name;
+  $("letterContent").textContent=currentLetterText;
+  $("letterPage").classList.add("active");
+  $("letterPage").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
   bigFirework();
-  toast("🌟 恭喜！隐藏新年祝福已解锁！");
- }
+  sparkleAt(innerWidth/2,innerHeight*.28);
 }
+function closeLetter(){
+  $("letterPage").classList.remove("active");
+  $("letterPage").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+$("envelope").addEventListener("click",openLetter);
+$("envelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter();}});
+$("openLetterBtn").addEventListener("click",openLetter);
+$("closeLetterBtn").addEventListener("click",closeLetter);
+$("copyBlessingBtn").addEventListener("click",()=>copyText(currentLetterText));
+$("generateBtn").addEventListener("click",generateLink);
+$("randomBtn").addEventListener("click",previewRandom);
+decodeGift();
+openEditor();
 
-// =============================
-// 4. 星空和粒子系统
-// =============================
-const canvas=document.getElementById("sky");
-const ctx=canvas.getContext("2d");
-let W,H,stars=[],particles=[];
-const colors=["#ffe3a0","#d8a7ff","#a5e4ff","#ffb7d4","#ffffff"];
-
-function resize(){
- const dpr=Math.min(devicePixelRatio||1,2);
- W=innerWidth;H=innerHeight;
- canvas.width=W*dpr;canvas.height=H*dpr;
- canvas.style.width=W+"px";
- canvas.style.height=H+"px";
- ctx.setTransform(dpr,0,0,dpr,0,0);
- stars=Array.from({length:Math.min(120,Math.floor(W/3))},()=>({
-  x:Math.random()*W,y:Math.random()*H,
-  r:Math.random()*1.5+.3,a:Math.random()*6
- }));
-}
-addEventListener("resize",resize);
-resize();
-
-function sparkleAt(x,y){
- for(let i=0;i<18;i++){
-  const angle=Math.random()*Math.PI*2;
-  const speed=Math.random()*3+1;
-  particles.push({
-   x,y,vx:Math.cos(angle)*speed,
-   vy:Math.sin(angle)*speed,
-   life:45,max:45,
-   color:colors[Math.floor(Math.random()*colors.length)],
-   size:Math.random()*2+1
+// Collect five blessings
+const collected=new Set();
+document.querySelectorAll(".collect-star").forEach((button,index)=>{
+  button.addEventListener("click",()=>{
+    if(collected.has(index)){toast("这颗星星已经收集过啦！");return;}
+    collected.add(index);button.classList.add("got");button.textContent="✓";
+    $("collectCount").textContent=`已收集 ${collected.size} / 5 颗星星`;
+    toast("✨ "+STAR_BLESSINGS[index]);sparkleAt(innerWidth/2,innerHeight/2);
+    if(collected.size===5){$("hiddenBlessing").style.display="block";bigFirework();toast("🌟 恭喜！隐藏新年祝福已解锁！");}
   });
- }
-}
-function fireworkAt(x,y){
- for(let i=0;i<75;i++){
-  const a=Math.PI*2*i/75;
-  const speed=1+Math.random()*4.5;
-  particles.push({
-   x,y,vx:Math.cos(a)*speed,
-   vy:Math.sin(a)*speed,
-   life:70,max:70,
-   color:colors[Math.floor(Math.random()*colors.length)],
-   size:Math.random()*2.5+1
-  });
- }
-}
-function bigFirework(){
- for(let i=0;i<6;i++){
-  setTimeout(()=>{
-   fireworkAt(
-    W*.12+Math.random()*W*.76,
-    H*.12+Math.random()*H*.45
-   );
-  },i*240);
- }
-}
-let lastFrame=0;
-function animate(now){
- if(now-lastFrame>16){
-  lastFrame=now;
-  ctx.clearRect(0,0,W,H);
-  stars.forEach(s=>{
-   s.a+=.018;
-   ctx.globalAlpha=.25+Math.abs(Math.sin(s.a))*.7;
-   ctx.fillStyle="#fff0cf";
-   ctx.beginPath();
-   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-   ctx.fill();
-  });
-  particles.forEach(p=>{
-   p.x+=p.vx;p.y+=p.vy;
-   p.vx*=.985;p.vy*=.985;
-   p.vy+=.018;p.life--;
-   ctx.globalAlpha=Math.max(0,p.life/p.max);
-   ctx.fillStyle=p.color;
-   ctx.beginPath();
-   ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-   ctx.fill();
-  });
-  particles=particles.filter(p=>p.life>0);
-  ctx.globalAlpha=1;
- }
- requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
-
-// =============================
-// 5. 手机触摸星光
-// =============================
-let lastTouch=0;
-function touchSpark(x,y){
- sparkleAt(x,y);
- if(navigator.vibrate)navigator.vibrate(10);
-}
-document.addEventListener("pointerdown",e=>{
- const now=Date.now();
- if(now-lastTouch<45)return;
- lastTouch=now;
- if(e.target.closest("button,input,#envelope"))return;
- touchSpark(e.clientX,e.clientY);
 });
 
-// =============================
-// 6. 跨年倒计时
-// =============================
+// Lightweight canvas stars and fireworks
+const canvas=$("sky"),ctx=canvas.getContext("2d");
+let W=0,H=0,stars=[],particles=[],dpr=1;
+const colors=["#ffe3a0","#d8a7ff","#a5e4ff","#ffb7d4","#ffffff"];
+function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.7);W=innerWidth;H=innerHeight;
+  canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);
+  canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars=Array.from({length:Math.min(90,Math.floor(W/4))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,a:Math.random()*6}));
+}
+window.addEventListener("resize",resize,{passive:true});resize();
+function sparkleAt(x,y){
+  for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,s=Math.random()*2.8+.7;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:38,max:38,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*2+1});}
+}
+function fireworkAt(x,y){
+  for(let i=0;i<58;i++){const a=Math.PI*2*i/58,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:62,max:62,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*2.3+1});}
+}
+function bigFirework(){for(let i=0;i<5;i++)setTimeout(()=>fireworkAt(W*(.12+Math.random()*.76),H*(.12+Math.random()*.42)),i*210);}
+let lastFrame=0;
+function animate(now){
+  if(now-lastFrame>30){
+    lastFrame=now;ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{s.a+=.018;ctx.globalAlpha=.25+Math.abs(Math.sin(s.a))*.7;ctx.fillStyle="#fff0cf";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();});
+    particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.018;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();});
+    particles=particles.filter(p=>p.life>0);ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+let lastTouch=0;
+document.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button,input,textarea,#envelope"))return;
+  const now=Date.now();if(now-lastTouch<55)return;lastTouch=now;
+  sparkleAt(e.clientX,e.clientY);
+},{passive:true});
+$("fireworkBtn").addEventListener("click",bigFirework);
+
+// New Year countdown, China Standard Time
 const target=new Date("2027-01-01T00:00:00+08:00").getTime();
 let celebrated=false;
-function updateTime(){
- const now=Date.now();
- const diff=target-now;
- const el=document.getElementById("countdown");
- if(diff<=0){
-  el.textContent="🎊 新年快乐！2027，我们来啦！";
-  if(!celebrated){
-   celebrated=true;
-   launchCelebration();
-  }
-  return;
- }
- const d=Math.floor(diff/86400000);
- const h=Math.floor(diff/3600000)%24;
- const m=Math.floor(diff/60000)%60;
- const s=Math.floor(diff/1000)%60;
- el.textContent=
- `距离2027年还有 ${d}天 ${h}时 ${m}分 ${s}秒`;
-}
 function launchCelebration(){
- const cover=document.getElementById("celebration");
- cover.classList.add("show");
- bigFirework();
- setTimeout(bigFirework,900);
- setTimeout(bigFirework,1900);
- setTimeout(()=>{
-  cover.classList.remove("show");
- },5500);
+  $("celebration").classList.add("show");bigFirework();setTimeout(bigFirework,800);setTimeout(bigFirework,1600);
+  setTimeout(()=>$("celebration").classList.remove("show"),5200);
 }
-updateTime();
-setInterval(updateTime,1000);
+function updateTime(){
+  const diff=target-Date.now();
+  if(diff<=0){$("countdown").textContent="🎊 新年快乐！2027，我们来啦！";if(!celebrated){celebrated=true;launchCelebration();}return;}
+  const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+  $("countdown").textContent=`距离2027年还有 ${d}天 ${h}时 ${m}分 ${s}秒`;
+}
+updateTime();setInterval(updateTime,1000);
 
-// =============================
-// 7. 原创电子旋律背景音乐
-// =============================
+// Original generated electronic melody; starts only after user tap (mobile browser policy)
 let audio=null,playing=false,musicTimer=null;
-const melody=[
- 523.25,659.25,783.99,659.25,
- 587.33,698.46,880,783.99,
- 659.25,783.99,987.77,880,
- 783.99,659.25,587.33,523.25
-];
-function playTone(freq,time,duration,volume=.045){
- const osc=audio.createOscillator();
- const gain=audio.createGain();
- osc.type="sine";
- osc.frequency.setValueAtTime(freq,time);
- gain.gain.setValueAtTime(.0001,time);
- gain.gain.exponentialRampToValueAtTime(volume,time+.06);
- gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
- osc.connect(gain);
- gain.connect(audio.destination);
- osc.start(time);
- osc.stop(time+duration+.05);
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,783.99,987.77,880,783.99,659.25,587.33,523.25];
+function playTone(freq,time,duration,volume=.035){
+  const osc=audio.createOscillator(),gain=audio.createGain();osc.type="sine";osc.frequency.setValueAtTime(freq,time);
+  gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(volume,time+.06);gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+  osc.connect(gain);gain.connect(audio.destination);osc.start(time);osc.stop(time+duration+.05);
 }
 function musicToggle(){
- if(!audio){
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContext)return toast("当前浏览器不支持背景音乐");
-  audio=new AudioContext();
- }
- if(audio.state==="suspended")audio.resume();
- if(playing){
-  playing=false;
-  clearInterval(musicTimer);
-  document.getElementById("musicBtn").textContent="🎵 开启背景音乐";
-  return;
- }
- playing=true;
- document.getElementById("musicBtn").textContent="🔇 关闭背景音乐";
- let index=0;
- function playBar(){
-  if(!playing)return;
-  const t=audio.currentTime;
-  for(let i=0;i<4;i++){
-   const f=melody[index%melody.length];
-   playTone(f,t+i*.42,.36,.035);
-   playTone(f/2,t+i*.42,.35,.012);
-   index++;
-  }
- }
- playBar();
- musicTimer=setInterval(playBar,1680);
+  if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast("当前浏览器不支持背景音乐");return;}audio=new AC();}
+  if(audio.state==="suspended")audio.resume();
+  if(playing){playing=false;clearInterval(musicTimer);$("musicBtn").textContent="🎵 开启背景音乐";return;}
+  playing=true;$("musicBtn").textContent="🔇 关闭背景音乐";let index=0;
+  function bar(){if(!playing)return;const t=audio.currentTime;for(let i=0;i<4;i++){const f=melody[index%melody.length];playTone(f,t+i*.42,.36,.03);playTone(f/2,t+i*.42,.35,.01);index++;}}
+  bar();musicTimer=setInterval(bar,1680);
 }
-
-// =============================
-// 8. 初始星光和烟花
-// =============================
-setTimeout(()=>fireworkAt(W*.25,H*.3),800);
-setTimeout(()=>fireworkAt(W*.75,H*.25),1900);
+$("musicBtn").addEventListener("click",musicToggle);
+setTimeout(()=>fireworkAt(W*.25,H*.3),850);setTimeout(()=>fireworkAt(W*.75,H*.25),1700);
 </script>
 </body>
 </html>
