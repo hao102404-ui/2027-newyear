@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#100e2c">
+<title>星河启新章 · 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 30%,#35275d,#17152f 55%,#080d20);
+ color:#fff;font-family:"Microsoft YaHei",sans-serif;
+ text-align:center;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:2;padding:35px 18px 55px;max-width:520px;margin:auto}
+.small{letter-spacing:5px;color:#e9c9ff;font-size:12px}
+h1{font-size:35px;letter-spacing:5px;margin:20px 0 5px;
+ text-shadow:0 0 20px #c08aff}
+.year{font-size:34px;font-weight:bold;color:#ffdc9b;margin:20px 0}
+.year span{color:#fff;font-size:20px}
+.subtitle{color:#d7c7f4;font-size:13px;letter-spacing:3px}
+.scene{
+ margin:28px auto 20px;width:100%;max-width:390px;
+ border:1px solid #b69ae9;border-radius:24px;
+ padding:24px 15px;
+ background:linear-gradient(145deg,#38265d99,#171b4099);
+ box-shadow:0 0 35px #9b70dc35;
+}
+.animals{font-size:65px;display:flex;justify-content:center;
+ align-items:center;gap:22px;margin:8px 0 18px}
+.animal{animation:float 3s ease-in-out infinite}
+.animal:last-child{animation-delay:1s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.scene p{color:#e5d8ff;font-size:14px;line-height:2}
+button{
+ border:1px solid #f4d39b;border-radius:30px;
+ background:linear-gradient(100deg,#b17de0,#7355b6);
+ color:white;padding:13px 25px;font-size:15px;
+ margin:8px 4px;cursor:pointer;
+ box-shadow:0 0 18px #bd91ff55;
+}
+button:active{transform:scale(.96)}
+#envelope{
+ font-size:75px;cursor:pointer;display:inline-block;
+ animation:pulse 1.8s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.09);filter:drop-shadow(0 0 15px gold)}}
+#letter{
+ display:none;text-align:left;line-height:2;
+ padding:20px;margin-top:15px;border-radius:15px;
+ background:#fff1d9;color:#603c54;
+ white-space:pre-line;font-size:15px;
+}
+#letter.show{display:block;animation:appear .8s}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}}
+#countdown{font-size:14px;color:#f8dca8;margin:18px 0}
+#editor{
+ display:none;margin:28px auto;padding:18px;
+ border:1px dashed #b99ae5;border-radius:16px;
+ background:#ffffff0c;
+}
+#editor input{
+ width:90%;padding:12px;border-radius:10px;
+ border:1px solid #c8a8ef;background:#211a40;
+ color:white;font-size:16px;margin:12px 0;
+}
+#shareResult{font-size:12px;word-break:break-all;color:#ffe4ad}
+.footer{font-size:12px;color:#a99bc9;margin-top:35px;line-height:2}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<main>
+ <div class="small">✦ A NEW JOURNEY BEGINS ✦</div>
+ <h1>星河启新章</h1>
+ <div class="subtitle">跨越时光 · 奔赴下一场浪漫</div>
+
+ <div class="year">2026 <span>✧ → ✧</span> 2027</div>
+
+ <div id="countdown">正在计算新年的时间……</div>
+
+ <div class="scene">
+   <div class="animals">
+     <div class="animal">🐎</div>
+     <div style="color:#f5d69c">✦</div>
+     <div class="animal">🐑</div>
+   </div>
+   <div style="color:#ffdfaa;font-size:19px">
+     马踏星河辞旧岁<br>羊衔福瑞迎新春
+   </div>
+   <p>
+     当2026年的最后一颗星辰落下，<br>
+     愿所有美好都在新的一年如约而至。
+   </p>
+ </div>
+
+ <div style="margin-top:25px">
+   <div style="font-size:13px;color:#d8c5fa;margin-bottom:10px">
+     ✧ 点击下方信封，开启一份新年惊喜 ✧
+   </div>
+   <div id="envelope" onclick="openLetter()">💌</div>
+   <div style="font-size:12px;color:#c6b2e9">CLICK TO OPEN</div>
+ </div>
+
+ <div id="letter">
+   <div style="text-align:center;font-size:21px;color:#a15a9c">
+     ✨ 新年快乐 ✨
+   </div>
+   <div id="letterText"></div>
+   <div style="text-align:right;margin-top:15px">
+     —— 来自星河的新年祝福
+   </div>
+ </div>
+
+ <div id="editor">
+   <div style="color:#f8dca8;font-size:17px">✦ 专属祝福制作台 ✦</div>
+   <p style="font-size:12px;color:#cfc0eb">仅在你的制作模式中显示</p>
+   <input id="nameInput" maxlength="20" placeholder="请输入祝福对象的名字">
+   <br>
+   <button onclick="saveName()">保存祝福对象</button>
+   <button onclick="makeLink()">生成专属分享链接</button>
+   <div id="shareResult"></div>
+   <button onclick="copyLink()">复制分享链接</button>
+ </div>
+
+ <div style="margin-top:22px">
+   <button onclick="firework()">🎆 点燃新年烟花</button>
+   <button onclick="musicToggle()" id="musicBtn">🎵 开启背景音乐</button>
+ </div>
+
+ <div class="footer">
+   2026 · GOODBYE<br>
+   2027 · HELLO<br>
+   愿新的一年，所行皆坦途，所遇皆温柔。<br>
+   ✦ THE BEST IS YET TO COME ✦
+ </div>
+</main>
+
+<script>
+// ===== 姓名与制作模式 =====
+const params=new URLSearchParams(location.search);
+const editMode=params.get("edit")==="1";
+const receiver=params.get("to");
+let person=receiver || "亲爱的朋友";
+let shareURL="";
+
+const editor=document.getElementById("editor");
+if(editMode){
+ editor.style.display="block";
+ document.getElementById("nameInput").value=
+ localStorage.getItem("newYearName")||"";
+}else{
+ editor.remove();
+}
+
+function saveName(){
+ const n=document.getElementById("nameInput").value.trim();
+ if(!n){alert("请先填写祝福对象的名字哦！");return}
+ person=n;
+ localStorage.setItem("newYearName",n);
+ alert("专属祝福对象已保存！");
+}
+
+function makeLink(){
+ const n=document.getElementById("nameInput").value.trim();
+ if(!n){alert("请先填写名字！");return}
+ person=n;
+ localStorage.setItem("newYearName",n);
+ const base=location.href.split("?")[0].split("#")[0];
+ shareURL=base+"?to="+encodeURIComponent(n);
+ document.getElementById("shareResult").innerText=
+ "专属链接：\n"+shareURL;
+}
+
+function copyLink(){
+ if(!shareURL){alert("请先生成分享链接！");return}
+ if(navigator.clipboard && location.protocol==="https:"){
+  navigator.clipboard.writeText(shareURL)
+   .then(()=>alert("链接复制成功！"));
+ }else{
+  prompt("请复制以下链接：",shareURL);
+ }
+}
+
+// ===== 开启祝福信件 =====
+function openLetter(){
+ const letter=document.getElementById("letter");
+ letter.classList.add("show");
+ letter.style.display="block";
+ document.getElementById("letterText").innerText=
+ `${person}：
+
+新年快乐！🎉
+
+当2026年的钟声渐渐远去，
+我们也即将迎来崭新的2027年。
+
+愿你在新的一年里，
+像骏马一样自由奔赴理想，
+像星光一样始终闪闪发亮。
+
+愿烦恼随旧岁离去，
+愿惊喜与好运在新的一年接踵而至。
+
+愿你有勇气追逐热爱，
+有底气面对未来，
+有温柔拥抱生活。
+
+新的一年：
+所求皆如愿，所行皆坦途，
+所遇皆美好，所念皆有回响！
+
+2027，愿你万事胜意！💜`;
+ letter.scrollIntoView({behavior:"smooth",block:"center"});
+ firework();
+}
+
+// ===== 新年倒计时 =====
+function updateTime(){
+ const target=new Date("2027-01-01T00:00:00+08:00");
+ const now=new Date();
+ let diff=target-now;
+ const el=document.getElementById("countdown");
+ if(diff<=0){
+  el.innerHTML="🎊 新年快乐！2027，我们来啦！🎊";
+  return;
+ }
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff/3600000)%24;
+ const m=Math.floor(diff/60000)%60;
+ const s=Math.floor(diff/1000)%60;
+ el.innerText=`距离2027年还有 ${d}天 ${h}时 ${m}分 ${s}秒`;
+}
+setInterval(updateTime,1000);
+updateTime();
+
+// ===== 星空粒子 =====
+const canvas=document.getElementById("sky");
+const ctx=canvas.getContext("2d");
+let W,H,stars=[];
+function resize(){
+ W=canvas.width=innerWidth;
+ H=canvas.height=innerHeight;
+ stars=Array.from({length:Math.min(110,Math.floor(W/4))},
+ ()=>({x:Math.random()*W,y:Math.random()*H,
+ r:Math.random()*1.6+.3,a:Math.random()}));
+}
+resize();
+addEventListener("resize",resize);
+
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ stars.forEach(s=>{
+  s.a+=.012;
+  ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
+  ctx.fillStyle="#fff0c9";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(draw);
+}
+draw();
+
+// ===== 烟花 =====
+let particles=[];
+function firework(){
+ for(let j=0;j<5;j++){
+  const x=Math.random()*W;
+  const y=Math.random()*H*.55;
+  for(let i=0;i<45;i++){
+   const a=Math.PI*2*i/45;
+   const speed=1+Math.random()*4;
+   particles.push({
+    x,y,vx:Math.cos(a)*speed,
+    vy:Math.sin(a)*speed,
+    life:60,color:["#ffd889","#e5a8ff","#91dfff",
+    "#ff9db7","#fff4c7"][Math.floor(Math.random()*5)]
+   });
+  }
+ }
+}
+function animateFirework(){
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;
+  p.vy+=.025;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/60);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+ });
+ particles=particles.filter(p=>p.life>0);
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animateFirework);
+}
+animateFirework();
+
+// ===== 自动烟花 =====
+setTimeout(firework,800);
+setTimeout(firework,2200);
+setTimeout(firework,3800);
+
+// ===== 简易电子背景音乐 =====
+let audio=null,playing=false,osc=[];
+function musicToggle(){
+ if(!audio){
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audio.state==="suspended")audio.resume();
+ if(playing){
+  osc.forEach(o=>{try{o.stop()}catch(e){}});
+  osc=[];playing=false;
+  document.getElementById("musicBtn").innerText="🎵 开启背景音乐";
+  return;
+ }
+ playing=true;
+ document.getElementById("musicBtn").innerText="🔇 关闭背景音乐";
+ const notes=[523,659,784,659,587,698,880,784];
+ let index=0;
+ function playNote(){
+  if(!playing)return;
+  const o=audio.createOscillator();
+  const g=audio.createGain();
+  o.type="sine";
+  o.frequency.value=notes[index%notes.length];
+  g.gain.setValueAtTime(.0001,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.06,audio.currentTime+.08);
+  g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.55);
+  o.connect(g);g.connect(audio.destination);
+  o.start();o.stop(audio.currentTime+.6);
+  osc=[o];
+  index++;
+  setTimeout(playNote,550);
+ }
+ playNote();
+}
+</script>
+</body>
+</html>
