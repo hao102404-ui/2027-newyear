@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100d2c">
-<title>星河启新章 · 2027</title>
+<meta name="theme-color" content="#8f1020">
+<title>瑞马迎春 · 2027新年祝福</title>
 <style>
 :root{--night:#090d24;--violet:#30245c;--gold:#ffe2a0;--pink:#ffc6df;--paper:#fff3df}
 *{box-sizing:border-box}
@@ -89,6 +89,43 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#ff
 .celebration-text{font-size:19px;color:#fff1cf;letter-spacing:3px;text-align:center}
 @media(max-width:390px){#app{padding-left:13px;padding-right:13px}.panel{padding:18px 11px}.stage{height:225px}.character{width:140px;height:160px}.horse{left:-160px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+:root{--night:#3b0710;--violet:#8f1425;--gold:#ffe29a;--pink:#ffd0c5;--paper:#fff2dc}
+body{background:radial-gradient(ellipse at 50% 12%,#b52b35 0,#70101e 43%,#260710 100%)}
+#sky{opacity:.9}
+.topline,.subtitle{color:#ffdca7}
+h1{color:#fff0d0;text-shadow:0 0 18px #ffb54a,0 3px 0 #8c1a1c}
+.year{color:#ffe6a6;text-shadow:0 0 20px #ffb84d}
+.panel{border:1px solid #ffd98b99;background:linear-gradient(145deg,#a92330e8,#5a0d1ceF);box-shadow:0 0 32px #ffb54a24,inset 0 0 28px #ffd98b13}
+.panel h2,.scene-title{color:#ffe4a5}
+.scene-desc,.hint{color:#ffe5d2}
+.stage{height:290px;margin:12px -4px 8px;background:radial-gradient(ellipse at 50% 75%,#ffbd5a38,transparent 68%)}
+.stage:after{background:linear-gradient(90deg,transparent,#ffe6a6,transparent)}
+.stage-stars{background-image:radial-gradient(circle,#fff4cf 1px,transparent 2px),radial-gradient(circle,#ffbd67 1px,transparent 2px);opacity:.7}
+.portal{top:47%;width:142px;height:202px;border:5px solid #ffe4a0;box-shadow:0 0 18px #ffe7a7,0 0 48px #ff9e37,0 0 90px #ffcc6b,inset 0 0 32px #fff0b2;background:radial-gradient(ellipse,#ffe4a066,#ff9c3b33,transparent);z-index:1}
+@keyframes portalGlow{to{box-shadow:0 0 32px #fff0bd,0 0 82px #ff9d39,0 0 125px #ffd47a}}
+.mascots{position:absolute;z-index:2;width:min(112%,510px);height:auto;max-height:285px;object-fit:contain;left:50%;bottom:-2px;transform:translateX(-50%);filter:drop-shadow(0 7px 13px #39050a88);animation:mascotFloat 3.2s ease-in-out infinite}
+@keyframes mascotFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.trail{background:linear-gradient(90deg,transparent,#ffe2a0,transparent)}
+.action{border:1px solid #ffe2a0;background:linear-gradient(110deg,#f5b84f,#b92a31 58%,#831322);color:#fff9e9;box-shadow:0 0 18px #ffb84b45}
+.secondary{background:#6c1422;border-color:#ffd99a}
+#letterPage{background:radial-gradient(ellipse at 50% 20%,#b52d37 0,#70101e 58%,#260710 100%)}
+.letter-shell{border-color:#ffe1a0;background:linear-gradient(145deg,#8f1c2c,#4b0c19);box-shadow:0 0 55px #ffb84b55}
+.paper{background:linear-gradient(140deg,#fff8e9,#f8dfc7);color:#78402e}
+.paper h3{color:#a52b2b}.paper .recipient,.paper .signature{color:#a75a42}
+.collect-star{border-color:#ffe2a0;background:#8f1d2b;color:#ffe6a7;box-shadow:0 0 14px #ffbd5a66}
+.collect-star.got{background:#ffe0a0;color:#8a1b22}
+#blessingModal{background:#26060dcc}
+.blessing-card{border-color:#ffe0a5aa;background:radial-gradient(circle at 50% 0,#b9323d,#58101e 72%);box-shadow:0 0 55px #ffb84b55,inset 0 0 25px #fff2d21a}
+.blessing-card h3{color:#ffe6b0}
+#editor label{color:#ffe1a5}
+#editor input,#editor textarea{border-color:#e6b76d;background:#4d101c;color:white}
+.editor-note,.footer{color:#f3d2bf}
+#toast{background:#8e1d2a;color:#fff3dc;box-shadow:0 0 25px #ffb84b66}
+.big2027{color:#ffe3a0;text-shadow:0 0 20px #ffca73,0 0 60px #ff7c39}
+.celebration-text{color:#fff1cf}
+@media(max-width:390px){.stage{height:250px}.mascots{width:112%;max-height:245px}}
+
 </style>
 </head>
 <body>
@@ -107,7 +144,7 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#ff
 
 <main id="app">
   <div class="topline">✦ A NEW JOURNEY BEGINS ✦</div>
-  <h1>星河启新章</h1>
+  <h1>瑞马迎春</h1>
   <div class="subtitle">跨越时光 · 奔赴下一场浪漫</div>
   <div class="year">2026 <small>✧ → ✧</small> 2027</div>
   <div id="countdown">正在计算新年的时间……</div>
@@ -116,52 +153,7 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#ff
     <div class="scene-title">马踏星河辞旧岁<br>羊衔福瑞迎新春</div>
     <div class="stage">
       <div class="stage-stars"></div><div class="portal"></div><div class="trail"></div>
-      <!-- Kawaii chibi pony: entirely inline, no external image dependency -->
-      <svg class="character horse" viewBox="0 0 180 190" role="img" aria-label="可爱的金色星星小马">
-        <defs>
-          <linearGradient id="ponyCoat" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fff0c9"/><stop offset=".65" stop-color="#f3bd78"/><stop offset="1" stop-color="#d98d68"/></linearGradient>
-          <linearGradient id="ponyMane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dca7ff"/><stop offset="1" stop-color="#8c65c8"/></linearGradient>
-        </defs>
-        <!-- tail and tiny body -->
-        <path d="M48 119 Q18 113 20 84 Q29 95 43 94 Q23 72 39 59 Q40 83 61 88" fill="none" stroke="#9e6ac8" stroke-width="10" stroke-linecap="round"/>
-        <ellipse cx="91" cy="127" rx="48" ry="34" fill="url(#ponyCoat)" stroke="#fff0d4" stroke-width="3"/>
-        <path d="M62 145 Q56 160 61 172 M91 151 Q88 163 91 174 M116 147 Q126 160 121 172" fill="none" stroke="#d99570" stroke-width="12" stroke-linecap="round"/>
-        <path d="M53 174 Q62 180 70 173 M83 176 Q92 182 100 175 M113 174 Q122 181 130 173" fill="none" stroke="#fff0d4" stroke-width="5" stroke-linecap="round"/>
-        <!-- oversized chibi head -->
-        <path d="M48 82 Q38 46 64 28 Q88 10 116 28 Q145 43 140 82 Q137 119 96 126 Q54 121 48 82Z" fill="url(#ponyCoat)" stroke="#fff2d9" stroke-width="3"/>
-        <path d="M58 43 Q45 15 67 13 Q82 17 80 39 Q99 5 119 18 Q133 29 116 49 Q139 34 145 55 Q144 72 125 73 Q103 57 84 66 Q66 65 58 43Z" fill="url(#ponyMane)" stroke="#f0d4ff" stroke-width="3"/>
-        <path d="M58 55 Q38 35 35 54 Q35 72 56 76 M127 55 Q149 36 151 57 Q150 73 132 78" fill="#f0c18c" stroke="#fff0d4" stroke-width="3"/>
-        <path d="M63 79 Q74 69 85 80 M105 80 Q117 69 128 79" fill="none" stroke="#b77b6c" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="76" cy="84" rx="6" ry="9" fill="#493653"/><ellipse cx="114" cy="84" rx="6" ry="9" fill="#493653"/>
-        <circle cx="78" cy="81" r="2.3" fill="#fff"/><circle cx="116" cy="81" r="2.3" fill="#fff"/>
-        <ellipse cx="59" cy="99" rx="9" ry="5" fill="#f39aaa" opacity=".75"/><ellipse cx="131" cy="99" rx="9" ry="5" fill="#f39aaa" opacity=".75"/>
-        <path d="M88 101 Q96 111 104 101" fill="none" stroke="#a75f6b" stroke-width="3" stroke-linecap="round"/>
-        <path d="M92 28 Q99 11 106 28 Q123 28 114 40 Q106 48 99 39 Q88 47 82 38 Q76 28 92 28Z" fill="#ffe39b" stroke="#fff3cb" stroke-width="2"/>
-        <path d="M145 105 l5 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5Z" fill="#ffe7a6"/>
-        <circle cx="33" cy="111" r="4" fill="#fff0a9"/><circle cx="151" cy="31" r="3" fill="#fff"/>
-      </svg>
-      <!-- Kawaii cloud sheep with a bow and soft expression -->
-      <svg class="character sheep" viewBox="0 0 180 190" role="img" aria-label="可爱的奶白色羊年小羊">
-        <defs><linearGradient id="sheepWool" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9ddff"/></linearGradient></defs>
-        <ellipse cx="91" cy="139" rx="43" ry="28" fill="#fff0df" stroke="#fff" stroke-width="3"/>
-        <path d="M64 148 Q57 160 61 172 M116 148 Q123 160 119 172" fill="none" stroke="#fff0df" stroke-width="13" stroke-linecap="round"/>
-        <path d="M52 173 Q62 180 72 173 M108 173 Q118 180 128 173" fill="none" stroke="#e6b8a7" stroke-width="5" stroke-linecap="round"/>
-        <!-- fluffy cloud silhouette -->
-        <g fill="url(#sheepWool)" stroke="#fff" stroke-width="3">
-          <circle cx="53" cy="75" r="24"/><circle cx="68" cy="52" r="25"/><circle cx="94" cy="43" r="27"/><circle cx="120" cy="53" r="25"/><circle cx="139" cy="77" r="23"/><circle cx="129" cy="103" r="25"/><circle cx="103" cy="116" r="25"/><circle cx="75" cy="112" r="26"/><circle cx="49" cy="99" r="22"/>
-        </g>
-        <path d="M51 76 Q23 54 22 81 Q23 101 51 98Z" fill="#f4c3ca" stroke="#fff" stroke-width="3"/>
-        <path d="M132 76 Q158 54 159 81 Q158 101 132 98Z" fill="#f4c3ca" stroke="#fff" stroke-width="3"/>
-        <ellipse cx="91" cy="88" rx="39" ry="43" fill="#fff0e7" stroke="#f5d8d2" stroke-width="2"/>
-        <path d="M82 48 Q73 27 89 23 Q104 25 98 49" fill="#f7d58e" stroke="#fff1c8" stroke-width="3"/>
-        <ellipse cx="76" cy="87" rx="5.5" ry="8" fill="#493653"/><ellipse cx="106" cy="87" rx="5.5" ry="8" fill="#493653"/>
-        <circle cx="78" cy="84" r="2" fill="#fff"/><circle cx="108" cy="84" r="2" fill="#fff"/>
-        <ellipse cx="62" cy="101" rx="9" ry="5" fill="#f2a6b8" opacity=".8"/><ellipse cx="120" cy="101" rx="9" ry="5" fill="#f2a6b8" opacity=".8"/>
-        <path d="M86 101 Q91 107 97 101" fill="none" stroke="#b87586" stroke-width="3" stroke-linecap="round"/>
-        <path d="M123 35 Q137 20 145 31 Q151 41 137 47 L148 57 Q137 65 126 52 Q113 62 106 50 Q112 37 123 35Z" fill="#f3a9c5" stroke="#ffe2ef" stroke-width="2"/>
-        <circle cx="132" cy="44" r="4" fill="#ffe7a7"/>
-        <path d="M35 124 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4Z" fill="#ffe5a0"/>
-      </svg>
+      <img class="mascots" src="mascots.png" alt="穿着红色新年服饰的可爱小马和小羊，分列金色光圈两侧">
     </div>
     <div class="scene-desc">一匹骏马，奔赴星河彼岸。<br>一道金门，迎来崭新岁月。<br>愿所有美好，在新年如约而至。</div>
   </section>
@@ -187,7 +179,7 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#ff
 
   <section class="panel" id="editor">
     <h2>✦ 专属祝福制作台 ✦</h2>
-    <p class="editor-note">制作人入口：为重要的人自定义祝福；留空则自动抽取一份专属祝福。接收者页面不会显示编辑工具。</p>
+    <p class="editor-note">制作人入口：为重要的人自定义祝福。生成短编号后，将页面给出的祝福数据行加入下方代码中的 SHORT_GIFTS，再提交 GitHub；静态网页无法自动把新祝福写入网站。</p>
     <label for="nameInput">收信人姓名</label>
     <input id="nameInput" maxlength="30" placeholder="例如：小明">
     <label for="messageInput">专属祝福（选填，留空自动随机）</label>
@@ -211,7 +203,7 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#ff
       <h3>✨ 新年快乐 ✨</h3>
       <div class="recipient" id="letterRecipient"></div>
       <div id="letterContent"></div>
-      <div class="signature">—— 来自星河的新年祝福</div>
+      <div class="signature">—— 来自新春的祝福</div>
     </article>
     <div class="actions close-letter">
       <button class="action" id="closeLetterBtn">返回星河</button>
@@ -225,6 +217,9 @@ h1{font-size:clamp(30px,8vw,42px);letter-spacing:4px;margin:17px 0 7px;color:#ff
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const EDIT_MODE = params.get("edit") === "1";
+const SHORT_GIFTS = {
+  // 每新增一位收件人，将制作台生成的 SHORT_GIFTS 数据行粘贴到这里，然后重新部署。
+};
 const RANDOM_BLESSINGS = [
 "愿你在新的一年里，心中有梦，眼里有光。喜欢的事情都能坚持，期待的事情都能实现。",
 "愿新的一年，烦恼清零，好运加满。每一次努力都有回响，每一份热爱都有收获。",
@@ -244,6 +239,8 @@ function toast(message){
   window.__toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
 }
 function decodeGift(){
+  const shortId=params.get("g");
+  if(shortId){const data=SHORT_GIFTS[shortId];if(data){gift={name:data.name,message:data.message};}else{toast("暂未找到这份专属祝福，请确认短编号已发布。");}return;}
   const raw=params.get("gift");
   if(!raw) return;
   try{
@@ -275,18 +272,22 @@ function generateLink(){
   if(!name){toast("先填写收信人的名字哦！");$("nameInput").focus();return;}
   let message=$("messageInput").value.trim();
   if(!message) message=RANDOM_BLESSINGS[Math.floor(Math.random()*RANDOM_BLESSINGS.length)];
-  const url=makeGiftLink(name,message);
+  const shortId="N"+String(Date.now()).slice(-5);
+  const url=location.href.split("?")[0].split("#")[0]+"?g="+shortId;
+  const snippet='"'+shortId+'": {name: '+JSON.stringify(name)+', message: '+JSON.stringify(message)+'},';
   currentShareUrl=url;
-  $("shareResult").textContent="已生成「"+name+"」的专属祝福链接：\n"+url+"\n\n祝福内容："+message;
+  $("shareResult").textContent="短链接（发布数据行后生效）：\n"+url+"\n\n请复制下面这一行，粘贴到 index.html 的 SHORT_GIFTS 对象内部，然后提交 GitHub：\n"+snippet+"\n\n祝福内容："+message;
   const item=document.createElement("div");item.className="share-item";
   const title=document.createElement("strong");title.textContent="✦ "+name+" · 专属链接";
   const detail=document.createElement("div");detail.textContent=message;
   const link=document.createElement("div");link.textContent=url;
-  const copy=document.createElement("button");copy.className="action";copy.textContent="复制此链接";
+  const code=document.createElement("div");code.textContent="需发布的数据行："+snippet;
+  const copy=document.createElement("button");copy.className="action";copy.textContent="复制短链接";
   copy.addEventListener("click",()=>copyText(url));
-  item.append(title,detail,link,copy);$("shareList").prepend(item);
+  const copyData=document.createElement("button");copyData.className="action secondary";copyData.textContent="复制祝福数据行";copyData.addEventListener("click",()=>copyText(snippet));
+  item.append(title,detail,link,code,copy,copyData);$("shareList").prepend(item);
   localStorage.setItem("newYearName",name);
-  toast("已生成专属祝福！每个人都可以单独生成。");
+  toast("短编号已生成，发布数据行后即可分享。");
 }
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);toast("已复制到剪贴板！");}
