@@ -156,6 +156,23 @@ body{background:radial-gradient(ellipse at 50% 10%,#bd3038 0%,#781321 45%,#29071
  .mascot,.portal,.stage-stars{animation:none!important}
 }
 
+
+/* Character placement tuned for the two supplied transparent PNG illustrations */
+.stage{height:370px!important;position:relative;isolation:isolate}
+.mascot{height:96%!important;width:58%!important;max-height:none!important;
+ object-fit:contain!important;bottom:0!important;z-index:3!important;
+ display:block!important;visibility:visible!important;opacity:1!important}
+.horse-mascot{left:-3%!important;right:auto!important;object-position:left bottom!important}
+.sheep-mascot{right:-3%!important;left:auto!important;object-position:right bottom!important}
+.portal{z-index:2!important}
+.stage-stars{z-index:0}
+.trail{z-index:1}
+@media(max-width:480px){
+ .stage{height:clamp(290px,92vw,370px)!important}
+ .mascot{width:59%!important;height:95%!important}
+ .portal{width:100px!important;height:160px!important}
+}
+
 </style>
 </head>
 <body>
@@ -184,7 +201,7 @@ body{background:radial-gradient(ellipse at 50% 10%,#bd3038 0%,#781321 45%,#29071
     <div class="scene-title">马踏星河辞旧岁<br>羊衔福瑞迎新春</div>
     <div class="stage">
       <div class="stage-stars"></div><div class="portal"></div><div class="trail"></div>
-      <img class="mascot horse-mascot" src="horse.webp" alt="穿红色新年服饰的小马" loading="eager" decoding="async"><img class="mascot sheep-mascot" src="sheep.webp" alt="穿红色新年服饰的小羊" loading="eager" decoding="async">
+      <img class="mascot horse-mascot" src="horse.webp" alt="新年快乐萌马贺岁" loading="eager" decoding="async"><img class="mascot sheep-mascot" src="sheep.webp" alt="福气绵羊新春灯会" loading="eager" decoding="async">
     </div>
     <div class="scene-desc">一匹骏马，奔赴星河彼岸。<br>一道金门，迎来崭新岁月。<br>愿所有美好，在新年如约而至。</div>
   </section>
