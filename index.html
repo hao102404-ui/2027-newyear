@@ -227,7 +227,7 @@ body{background:radial-gradient(ellipse at 50% 10%,#bd3038 0%,#781321 45%,#29071
 
   <section class="panel" id="editor">
     <h2>✦ 专属祝福制作台 ✦</h2>
-    <p class="editor-note">制作人入口：为重要的人自定义祝福。生成短编号后，将页面给出的祝福数据行加入下方代码中的 SHORT_GIFTS，再提交 GitHub；静态网页无法自动把新祝福写入网站。</p>
+    <p class="editor-note">制作人入口：为重要的人自定义祝福。点“生成专属分享链接”后，链接里就自带祝福内容，对方打开即可正确显示，不需要改代码或重新发布（链接偏长，分享时请整条复制）。</p>
     <label for="nameInput">收信人姓名</label>
     <input id="nameInput" maxlength="30" placeholder="例如：小明">
     <label for="messageInput">专属祝福（选填，留空自动随机）</label>
@@ -264,6 +264,7 @@ body{background:radial-gradient(ellipse at 50% 10%,#bd3038 0%,#781321 45%,#29071
 "use strict";
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
 const EDIT_MODE = params.get("edit") === "1";
 const SHORT_GIFTS = {
   // 每新增一位收件人，将制作台生成的 SHORT_GIFTS 数据行粘贴到这里，然后重新部署。
@@ -286,28 +287,64 @@ function toast(message){
   clearTimeout(window.__toastTimer);
   window.__toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
 }
-function decodeGift(){
-  const shortId=params.get("g");
-  if(shortId){const data=SHORT_GIFTS[shortId];if(data){gift={name:data.name,message:data.message};}else{toast("暂未找到这份专属祝福，请确认短编号已发布。");}return;}
-  const raw=params.get("gift");
-  if(!raw) return;
-  try{
-    const normalized=raw.replace(/-/g,"+").replace(/_/g,"/");
-    const json=decodeURIComponent(Array.from(atob(normalized),c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join(""));
-    const data=JSON.parse(json);
-    if(data && typeof data.name==="string" && typeof data.message==="string"){
-      gift={name:data.name.slice(0,30)||"亲爱的朋友",message:data.message.slice(0,600)||RANDOM_BLESSINGS[0]};
-    }
-  }catch(e){toast("专属祝福链接读取失败，已显示默认祝福。");}
+function normalizeBase64(value){
+  let s=String(value).replace(/[\s\r\n]/g,"").replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4) s+="=";
+  return s;
 }
-function encodeGift(data){
-  const bytes=new TextEncoder().encode(JSON.stringify(data));
+function parseGiftPayload(raw){
+  if(!raw) return null;
+  const decoders=[
+    ()=>new TextDecoder("utf-8").decode(Uint8Array.from(atob(normalizeBase64(raw)),c=>c.charCodeAt(0))),
+    ()=>decodeURIComponent(raw)
+  ];
+  for(const decode of decoders){
+    try{
+      const data=JSON.parse(decode());
+      if(!data||typeof data!=="object") continue;
+      const name=String(data.n ?? data.name ?? "").trim().slice(0,30);
+      const message=String(data.m ?? data.message ?? "").trim().slice(0,600);
+      if(name||message) return {name:name||"亲爱的朋友",message:message||RANDOM_BLESSINGS[0]};
+    }catch(e){}
+  }
+  return null;
+}
+function decodeGift(){
+  const raw=params.get("gift")||hashParams.get("gift");
+  if(raw){
+    const data=parseGiftPayload(raw);
+    if(data){gift={name:data.name,message:data.message};return;}
+    toast("专属祝福链接读取失败，已显示默认祝福。");
+  }
+  const shortId=params.get("g")||hashParams.get("g");
+  if(shortId){
+    const data=SHORT_GIFTS[shortId];
+    if(data && typeof data.name==="string"){
+      gift={name:data.name.slice(0,30)||"亲爱的朋友",message:String(data.message||RANDOM_BLESSINGS[0]).slice(0,600)};
+    }else{
+      toast("暂未找到这份专属祝福，先送你一份通用祝福。");
+    }
+  }
+}
+function encodeGift(name,message){
+  const bytes=new TextEncoder().encode(JSON.stringify({n:name,m:message}));
   let binary=""; bytes.forEach(b=>binary+=String.fromCharCode(b));
   return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 function makeGiftLink(name,message){
   const base=location.href.split("?")[0].split("#")[0];
-  return base+"?gift="+encodeGift({name,message});
+  return base+"?gift="+encodeGift(name,message);
+}
+function makeHashGiftLink(name,message){
+  const base=location.href.split("?")[0].split("#")[0];
+  return base+"#gift="+encodeGift(name,message);
+}
+function applyGiftToPage(){
+  const personal=params.get("gift")||hashParams.get("gift")||params.get("g")||hashParams.get("g");
+  if(!personal) return;
+  document.title=gift.name+" · 2027新年祝福";
+  const hint=document.querySelector(".envelope-wrap .hint");
+  if(hint) hint.textContent="点击信封 · 开启专属于 "+gift.name+" 的新年惊喜";
 }
 function openEditor(){
   if(!EDIT_MODE) return;
@@ -320,22 +357,23 @@ function generateLink(){
   if(!name){toast("先填写收信人的名字哦！");$("nameInput").focus();return;}
   let message=$("messageInput").value.trim();
   if(!message) message=RANDOM_BLESSINGS[Math.floor(Math.random()*RANDOM_BLESSINGS.length)];
-  const shortId="N"+String(Date.now()).slice(-5);
-  const url=location.href.split("?")[0].split("#")[0]+"?g="+shortId;
-  const snippet='"'+shortId+'": {name: '+JSON.stringify(name)+', message: '+JSON.stringify(message)+'},';
+  const url=makeGiftLink(name,message);
+  const altUrl=makeHashGiftLink(name,message);
   currentShareUrl=url;
-  $("shareResult").textContent="短链接（发布数据行后生效）：\n"+url+"\n\n请复制下面这一行，粘贴到 index.html 的 SHORT_GIFTS 对象内部，然后提交 GitHub：\n"+snippet+"\n\n祝福内容："+message;
+  $("shareResult").textContent="专属链接已生成（链接自带祝福内容，对方打开即可正确显示）：";
   const item=document.createElement("div");item.className="share-item";
   const title=document.createElement("strong");title.textContent="✦ "+name+" · 专属链接";
   const detail=document.createElement("div");detail.textContent=message;
   const link=document.createElement("div");link.textContent=url;
-  const code=document.createElement("div");code.textContent="需发布的数据行："+snippet;
-  const copy=document.createElement("button");copy.className="action";copy.textContent="复制短链接";
+  const copy=document.createElement("button");copy.className="action";copy.textContent="复制专属链接";
   copy.addEventListener("click",()=>copyText(url));
-  const copyData=document.createElement("button");copyData.className="action secondary";copyData.textContent="复制祝福数据行";copyData.addEventListener("click",()=>copyText(snippet));
-  item.append(title,detail,link,code,copy,copyData);$("shareList").prepend(item);
+  const altHint=document.createElement("div");altHint.textContent="若某个平台把长链接截断，可用备用链接（内容完全相同）：";
+  const altLink=document.createElement("div");altLink.textContent=altUrl;
+  const copyAlt=document.createElement("button");copyAlt.className="action secondary";copyAlt.textContent="复制备用链接";
+  copyAlt.addEventListener("click",()=>copyText(altUrl));
+  item.append(title,detail,link,copy,altHint,altLink,copyAlt);$("shareList").prepend(item);
   localStorage.setItem("newYearName",name);
-  toast("短编号已生成，发布数据行后即可分享。");
+  toast("专属链接已生成，复制发给对方即可看到专属内容。");
 }
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);toast("已复制到剪贴板！");}
@@ -369,6 +407,7 @@ $("copyBlessingBtn").addEventListener("click",()=>copyText(currentLetterText));
 $("generateBtn").addEventListener("click",generateLink);
 $("randomBtn").addEventListener("click",previewRandom);
 decodeGift();
+applyGiftToPage();
 openEditor();
 
 // Every star opens its own blessing card; repeat taps can revisit the blessing.
